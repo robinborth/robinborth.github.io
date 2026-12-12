@@ -3,24 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2e3034">
 <title>Mosaic4D: Ray-Anchored 4D Mesh Generation</title>
-<meta name="description" content="Mosaic4D: Ray-Anchored 4D Mesh Generation. Project page coming soon.">
-<style>
-  :root { --bg: #ffffff; --fg: #1b1d21; --muted: #5d6470; --accent: #2f5fd0; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #14161a; --fg: #e8eaee; --muted: #9aa2ae; --accent: #7fa2ff; color-scheme: dark; } }
-  html, body { height: 100%; margin: 0; }
-  body { background: var(--bg); color: var(--fg); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-         display: grid; place-items: center; text-align: center; padding: 0 16px; }
-  h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); letter-spacing: -.035em; line-height: 1; margin: 0; }
-  .sub { font-size: clamp(1.1rem, 3vw, 1.5rem); color: var(--muted); margin: .5em 0 1.6em; }
-  .soon { display: inline-block; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: .35em 1.1em; font-weight: 600; }
-</style>
+<meta name="description" content="Mosaic4D generates every frame of a video in its own tight box anchored on the frame's camera rays, solves for the placement of all boxes jointly, and composes complete 4D scenes from a single video.">
+<meta property="og:title" content="Mosaic4D: Ray-Anchored 4D Mesh Generation">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robinborth.com/mosaic4d/">
+<meta property="og:description" content="From a single video, Mosaic4D generates a complete 4D scene: every moving object as a detailed, consistent 4D mesh.">
+<meta property="og:image" content="https://robinborth.com/mosaic4d/static/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mosaic4D: Ray-Anchored 4D Mesh Generation">
+<meta name="twitter:description" content="From a single video, Mosaic4D generates a complete 4D scene: every moving object as a detailed, consistent 4D mesh.">
+<meta name="twitter:image" content="https://robinborth.com/mosaic4d/static/images/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css">
+<link rel="preload" as="image" href="static/images/teaser_poster.webp" fetchpriority="high">
 </head>
 <body>
-  <main>
-    <h1>Mosaic4D</h1>
-    <p class="sub">Ray-Anchored 4D Mesh Generation</p>
-    <span class="soon">Project page coming soon</span>
-  </main>
+
+
+<header class="hero">
+  <h1 class="title-text">Mosaic4D</h1>
+  <p class="subtitle">Ray-Anchored 4D Mesh Generation</p>
+  <p class="authors">
+    <a href="https://robinborth.com/">Robin Borth</a>
+    <a href="https://www.niessnerlab.org/members/matthias_niessner/profile.html">Matthias Nie&szlig;ner</a>
+  </p>
+  <p class="affil">Technical University of Munich</p>
+  <div class="buttons">
+
+    <a class="btn disabled" href="#" title="coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Paper</a>
+    <a class="btn disabled" href="#" title="coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4l-6.5 7.5M5 20l4.5-5"/></svg>arXiv</a>
+    <a class="btn" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Video</a>
+    <a class="btn disabled" href="#" title="coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Code (coming soon)</a>
+  </div>
+</header>
+
+<main>
+  <section id="teaser" class="section">
+    <div class="video-frame">
+      <video autoplay muted loop playsinline controls preload="auto" poster="static/images/teaser_poster.webp">
+        <source src="static/videos/teaser_v5.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="lead teaser-lead">From a single video of a dynamic scene, Mosaic4D generates a 4D mesh of every moving object.
+      Each frame is generated in its own box anchored on the camera rays, so the meshes stay aligned with the video and
+      compose into one consistent 4D world.</p>
+  </section>
+
+  <section id="abstract" class="section narrow">
+    <div class="kicker">Paper</div>
+    <h2>Abstract</h2>
+    <p>
+      Generating high-quality 4D meshes from video, a key step toward building dynamic virtual worlds, requires a
+      precise correspondence between each frame's image evidence and the generated geometry. Existing 4D generators
+      generate the whole sequence in one canonical box, which costs resolution and quality under large translations
+      and deformations. We introduce <strong>Mosaic4D</strong>, which generates every frame in its own tight box
+      anchored on the frame's camera rays and solves for the placement of all boxes jointly, so the geometry always
+      projects exactly onto its pixels while the frames exchange information implicitly in latent space. We introduce
+      a novel box token from which the model resolves each frame's relative scale, which moves the box along its rays
+      and recovers the object's relative depth; further, at test time, a ray-anchored box optimization strategy places
+      a tight box around the object. By design, this per-frame conditioning avoids inconsistent feature aggregation,
+      remains valid under deformation, and enables single-image, multi-view and dynamic generation within a single
+      unified architecture. Mosaic4D sets the state of the art on ActionBench and our new Mosaic4DBench and enables
+      fixed-topology tracking. Because every object is generated in the input camera, it also composes complete 4D
+      scenes from a single video, with every moving object at full quality.
+    </p>
+  </section>
+
+  <section id="video" class="section">
+    <div class="kicker">Video</div>
+    <h2>Overview video</h2>
+    <div class="video-frame has-play">
+      <video playsinline controls preload="metadata" poster="static/images/v/overview_poster_final.webp">
+        <source src="static/videos/v/overview_final.mp4" type="video/mp4">
+      </video>
+      <button class="play-ov" type="button" aria-label="Play the overview video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+    </div>
+  </section>
+
+  <section id="method" class="section">
+    <div class="kicker">How it works</div>
+    <h2>Method</h2>
+    <p class="lead">Mosaic4D generates every frame in its own tight box anchored on the frame's camera rays, so each voxel
+      reads exactly the pixel it projects to and the full resolution of the generator is spent on the object.</p>
+    <div class="video-frame">
+      <video class="lazy-play" muted loop playsinline preload="none" poster="static/images/posters/method_final.jpg"><source src="static/videos/v/method_final.mp4" type="video/mp4"></video>
+    </div>
+    <figure class="method-fig">
+      <a class="fig-open" href="static/images/paper/method_overview_full.webp" target="_blank" rel="noopener" aria-label="Open the method figure at full size"><img src="static/images/paper/method_overview_dark.webp" alt="Method overview. Top: 4D scene generation (input video, segmentation and amodal completion, 3D/4D generation, scale alignment, output 4D scene). Bottom: Mosaic4D (Stage 0 ray-anchored box optimization, Stage 1 joint structure generation, Stage 2 joint shape generation, Stage 3 joint texture generation, Stage 4 fixed-topology fitting)." width="2400" height="1048"></a>
+      <span class="fig-hint">Tap the figure to open it at full size.</span>
+    </figure>
+    <p class="mfig-caption"><strong>Method overview.</strong> <em>Top:</em> 4D scene generation. Moving objects are segmented and
+        their occluded parts completed, a 3D scene generator reconstructs the static background, Mosaic4D generates the
+        objects one by one, and a scale alignment places them in the scene. <em>Bottom:</em> Mosaic4D. Each frame's
+        DINOv3 features <i>f<sub>t</sub></i> = &Phi;(<i>I<sub>t</sub></i>) are anchored along its camera rays in its own
+        box. First, we perform ray-anchored box optimization (Stage 0): a shared structure transformer jointly denoises
+        the latents and box tokens <b>b</b><sub><i>t</i></sub> of all frames, the box tokens predict the pad
+        <i>p<sub>t</sub></i>, relative scale <i>s<sub>t</sub></i> and depth <i>d<sub>t</sub></i>, and the box is
+        optimized for <i>K</i> iterations. Then we jointly generate the sparse structure, shape and texture
+        (Stages 1&ndash;3), and finally the meshes can be fitted to a single topology (Stage 4).</p>
+  </section>
+
+  <section id="ours" class="section">
+    <div class="kicker">Results</div>
+    <h2>Our generations</h2>
+    <p class="lead">Mosaic4D generates high-quality 4D meshes from videos of animated objects. It handles diverse object
+      types, complex topologies and challenging deformations.</p>
+    <div class="video-frame">
+      <video class="lazy-play" muted loop playsinline preload="none" poster="static/images/posters/objects_C3.jpg"><source src="static/videos/v/objects_C3.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+
+  <section id="joint" class="section">
+    <div class="kicker">Why joint</div>
+    <h2>Per-frame vs. joint generation</h2>
+    <p class="lead">When each frame is generated independently, as with Pixal3D, the unobserved regions are completed separately
+      in every frame and become inconsistent over time. Mosaic4D generates all frames jointly, so geometry observed in one
+      frame, such as the backpack, stays consistent across the entire sequence.</p>
+    <div class="video-frame">
+      <video class="lazy-play" muted loop playsinline preload="none" poster="static/images/posters/courier_G1.jpg"><source src="static/videos/v/courier_G1.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+
+  <section id="realworld" class="section">
+    <div class="kicker">In the wild</div>
+    <h2>Compared with 4D generators on real videos</h2>
+    <p class="lead">Mosaic4D also generalizes to real-world videos with fast motion and challenging deformations, where it
+      recovers more accurate and detailed geometry than existing 4D generators. The comparisons play one after another;
+      pick a video to jump to it.</p>
+    <div id="rwcmp" data-src="static/data/rwcmp.json" data-start="judo"></div>
+  </section>
+
+  <section id="scenes" class="section">
+    <div class="kicker">Application</div>
+    <h2>4D scenes from a single video</h2>
+    <p class="lead">Every moving object is generated in its own ray-anchored box at full asset quality and composed with a
+      reconstructed static scene. The input video is shown in the top right corner.</p>
+    <div id="scene-player"></div>
+  </section>
+
+  <section id="bibtex" class="section bib-sec">
+    <div class="kicker">Cite</div>
+    <h2>BibTeX</h2>
+    <div class="bibtex bib-card">
+      <div class="bib-head">
+        <span class="bib-file"><i aria-hidden="true"></i><b>borth2026mosaic4d</b>.bib</span>
+        <button class="copy" type="button" aria-label="Copy the BibTeX entry"><svg class="ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="copy-t">copy</span></button>
+      </div>
+<pre><code><span class="bib-at">@article</span><span class="bib-p">{</span><span class="bib-key">borth2026mosaic4d</span><span class="bib-p">,</span>
+  <span class="bib-f">title</span><span class="bib-p">={</span>Mosaic4D: Ray-Anchored 4D Mesh Generation<span class="bib-p">},</span>
+  <span class="bib-f">author</span><span class="bib-p">={</span>Borth, Robin and Nie{\ss}ner, Matthias<span class="bib-p">},</span>
+  <span class="bib-f">journal</span><span class="bib-p">={</span>arXiv preprint<span class="bib-p">},</span>
+  <span class="bib-f">year</span><span class="bib-p">={</span>2026<span class="bib-p">}</span>
+<span class="bib-p">}</span></code></pre>
+    </div>
+  </section>
+
+</main>
+
+
+<script src="static/data/results.js"></script>
+<script src="static/js/main.js"></script>
+<script src="static/js/rwcmp.js"></script>
+<script src="static/js/scenes.js"></script>
 </body>
 </html>

@@ -1,0 +1,104 @@
+[
+ {
+  "id": "judo",
+  "label": "Judo",
+  "video": "static/videos/rwcmp/judo.mp4",
+  "thumb": "static/videos/rwcmp/judo_thumb.mp4"
+ },
+ {
+  "id": "breakdance-flare",
+  "label": "Breakdance Flare",
+  "video": "static/videos/rwcmp/breakdance-flare.mp4",
+  "thumb": "static/videos/rwcmp/breakdance-flare_thumb.mp4"
+ },
+ {
+  "id": "flamingo",
+  "label": "Flamingo",
+  "video": "static/videos/rwcmp/flamingo.mp4",
+  "thumb": "static/videos/rwcmp/flamingo_thumb.mp4"
+ },
+ {
+  "id": "rollerblade",
+  "label": "Rollerblade",
+  "video": "static/videos/rwcmp/rollerblade.mp4",
+  "thumb": "static/videos/rwcmp/rollerblade_thumb.mp4"
+ },
+ {
+  "id": "scooter-black-0-42",
+  "label": "Scooter",
+  "video": "static/videos/rwcmp/scooter-black-0-42.mp4",
+  "thumb": "static/videos/rwcmp/scooter-black-0-42_thumb.mp4"
+ },
+ {
+  "id": "cows",
+  "label": "Cows",
+  "video": "static/videos/rwcmp/cows.mp4",
+  "thumb": "static/videos/rwcmp/cows_thumb.mp4"
+ },
+ {
+  "id": "dance-twirl",
+  "label": "Dance Twirl",
+  "video": "static/videos/rwcmp/dance-twirl.mp4",
+  "thumb": "static/videos/rwcmp/dance-twirl_thumb.mp4"
+ },
+ {
+  "id": "soapbox",
+  "label": "Soapbox",
+  "video": "static/videos/rwcmp/soapbox.mp4",
+  "thumb": "static/videos/rwcmp/soapbox_thumb.mp4"
+ },
+ {
+  "id": "horsejump-high-0-35",
+  "label": "Horse Jump High",
+  "video": "static/videos/rwcmp/horsejump-high-0-35.mp4",
+  "thumb": "static/videos/rwcmp/horsejump-high-0-35_thumb.mp4"
+ },
+ {
+  "id": "dance-jump",
+  "label": "Dance Jump",
+  "video": "static/videos/rwcmp/dance-jump.mp4",
+  "thumb": "static/videos/rwcmp/dance-jump_thumb.mp4"
+ },
+ {
+  "id": "motorbike",
+  "label": "Motorbike",
+  "video": "static/videos/rwcmp/motorbike.mp4",
+  "thumb": "static/videos/rwcmp/motorbike_thumb.mp4"
+ },
+ {
+  "id": "camel",
+  "label": "Camel",
+  "video": "static/videos/rwcmp/camel.mp4",
+  "thumb": "static/videos/rwcmp/camel_thumb.mp4"
+ },
+ {
+  "id": "breakdance",
+  "label": "Breakdance",
+  "video": "static/videos/rwcmp/breakdance.mp4",
+  "thumb": "static/videos/rwcmp/breakdance_thumb.mp4"
+ },
+ {
+  "id": "stroller",
+  "label": "Stroller",
+  "video": "static/videos/rwcmp/stroller.mp4",
+  "thumb": "static/videos/rwcmp/stroller_thumb.mp4"
+ },
+ {
+  "id": "dog",
+  "label": "Dog",
+  "video": "static/videos/rwcmp/dog.mp4",
+  "thumb": "static/videos/rwcmp/dog_thumb.mp4"
+ },
+ {
+  "id": "hike",
+  "label": "Hike",
+  "video": "static/videos/rwcmp/hike.mp4",
+  "thumb": "static/videos/rwcmp/hike_thumb.mp4"
+ },
+ {
+  "id": "bike-packing",
+  "label": "Bike Packing",
+  "video": "static/videos/rwcmp/bike-packing.mp4",
+  "thumb": "static/videos/rwcmp/bike-packing_thumb.mp4"
+ }
+]
