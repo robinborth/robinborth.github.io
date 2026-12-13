@@ -167,19 +167,20 @@
     .pub .authors a { color: inherit; }
     .pub .authors a:hover { color: var(--accent); }
     .pub .venue { color: var(--muted); font-size: 13px; font-style: italic; margin: 0 0 10px 0; }
-    .pub .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+    .pub .links { display: flex; flex-wrap: wrap; gap: 8px; margin: auto 0 0 0; }   /* links + summary sit together at the bottom */
     .pub .links a, .pub .links span { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500;
       padding: 2px 10px 2px 8px; border: 1px solid var(--border); border-radius: 999px; }
     .pub .links a:hover { border-color: var(--accent); text-decoration: none; }
     .pub .links span { color: #999; }
     .pub .links svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
-    .pub .desc { margin: auto 0 -3px 0; font-size: 14.5px; line-height: 1.5; }   /* pinned to the square's bottom edge */
+    .pub .desc { margin: 8px 0 -3px 0; font-size: 14.5px; line-height: 1.5; }
 
     @media (max-width: 760px) {           /* too narrow for the text to fit beside the square: stack */
       .pub { flex-direction: column; gap: 14px; }
       .pub .thumb { flex-basis: auto; width: 100%; max-width: 360px; height: auto; aspect-ratio: 1; }
       .pub .body { height: auto; }
-      .pub .desc { margin-top: 10px; }
+      .pub .links { margin-top: 10px; }
+      .pub .desc { margin-top: 8px; }
     }
 
     @media (max-width: 600px) {
@@ -287,8 +288,8 @@
           around visual computing.
         </p>
         <p class="desc">
-          Interested in collaborating or giving a talk at TUMVision? I'd love to hear from you —
-          feel free to reach out at
+          Interested in collaborating or giving a talk at TUMVision? I'd love to hear from you.
+          Feel free to reach out at
           <a href="mailto:robin@tumvision.club">robin@tumvision.club</a>.
         </p>
       </div>
