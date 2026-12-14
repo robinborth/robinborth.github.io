@@ -568,3 +568,7 @@ figure.method-fig img { border-radius: 10px; }
 .bib-sec .bibtex .copy:hover { color: var(--fg); border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .035); }
 .bib-sec .bibtex .copy.done, .bib-sec .bibtex .copy.done:hover { color: var(--accent); border-color: rgba(var(--glow), .45); background: transparent; }
 figure.method-fig img { border: 0; border-radius: 0; background: transparent; }
+.yt-link { text-align: center; margin: 12px 0 0; font-size: .92rem; }
+.yt-link a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.yt-link a:hover { color: var(--accent); }
+.yt-link svg { width: 18px; height: 18px; fill: currentColor; }
